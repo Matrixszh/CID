@@ -29,6 +29,15 @@ data/*
 .DS_Store
 Thumbs.db
 
+# Firebase and local secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*service-account*.json
+*firebase-adminsdk*.json
+secrets/
+
 # Logs
 *.log
 

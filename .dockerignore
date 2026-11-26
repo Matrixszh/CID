@@ -28,6 +28,13 @@ data/
 *.md
 !README.md
 
+# Local secrets and service-account keys
+.env*
+.streamlit/secrets.toml
+*service-account*.json
+*firebase-adminsdk*.json
+secrets/
+
 # Docker
 Dockerfile
 docker-compose.yml

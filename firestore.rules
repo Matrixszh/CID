@@ -1,0 +1,19 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      // Users may read only their own monitoring summary.
+      // The trusted server writes aggregates with the Firebase Admin SDK.
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false;
+
+      match /prediction_history/{predictionId} {
+        // Client SDK reads are owner-scoped. All writes go through the
+        // authenticated server service, which verifies the Firebase ID token.
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+    }
+  }
+}

@@ -127,13 +127,15 @@ Training does not accept alternate labeled datasets or synthetic data. The predi
 
 ## 5. Streamlit workflow
 
-1. Run `python prepare_ml_data.py` to prepare the bounded sample from `data/ml-data.zip`.
-2. Choose **Train and evaluate** or **Predict new flows**.
+1. Configure Firebase Authentication and Firestore by following [FIREBASE_SETUP.md](FIREBASE_SETUP.md), then run `python prepare_ml_data.py` to prepare the bounded sample from `data/ml-data.zip` if training is needed.
+2. Sign in or create an account. The authenticated session is retained during Streamlit reruns, with Firebase ID-token refresh while the session remains active.
+3. Choose **Train and evaluate**, **Predict new flows**, or **Security dashboard**.
 3. In training mode, the app loads only the prepared `ml-data` train/test files; explore the training data using the plots described below.
 4. In the sidebar, choose an algorithm and feature transformation. The target is fixed to the prepared binary `label`.
 5. Optionally enable hyperparameter tuning and/or 5-fold cross-validation.
 6. Select **Train and evaluate**, then review metrics and download the trained model, test predictions, or report.
-7. In prediction mode, choose a saved `ml_data` model, upload unlabeled flow features with matching columns, and select **Classify flows**.
+7. In prediction mode, choose a saved `ml_data` model, upload unlabeled flow features with matching columns, and select **Classify flows**. The app stores only a compact, UID-scoped prediction summary in Firestore; raw uploaded rows and individual flow predictions remain out of Firestore.
+8. Open **Security dashboard** to view Firestore-backed scan totals, class totals, recent history, and trends for the authenticated account.
 
 Tuning uses randomized search with up to 10 parameter combinations and 3-fold search CV, so it can take longer than a normal fit. The UI's separate 5-fold cross-validation requires at least five training examples in every class; otherwise it is skipped with a warning.
 

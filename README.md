@@ -5,6 +5,7 @@ A machine learning-based system for detecting malicious network traffic, develop
 
 - [Paper](https://sol.sbc.org.br/index.php/wgrs/article/view/35631/35418)
 - [Detailed guide: workflow, inputs, outputs, and file roles](README_DETAILED.md)
+- [Firebase Authentication and Firestore setup](FIREBASE_SETUP.md)
 
 ## Project Overview
 
