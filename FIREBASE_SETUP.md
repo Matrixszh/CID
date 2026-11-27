@@ -11,21 +11,58 @@ Firebase is used by the Streamlit application for email/password Authentication 
 5. In **Project settings → General → Your apps**, register a Web app (if needed) and copy its Web API key. This key is used by Firebase's email/password Authentication REST API; it is not the Admin service-account credential. Apply Firebase API-key restrictions appropriate to the deployment.
 6. Create a service account with only the server-side permissions needed for Authentication token verification and Firestore access, or use Application Default Credentials on a managed Google Cloud runtime. Never add a private service-account key to Git.
 
-## 2. Configure local credentials
+## 2. Configure local credentials (Windows walkthrough)
 
-Install dependencies from the project root:
+Complete these steps from the project root. Firebase needs two different credentials: the Web API key for email/password login, and a private Admin service-account credential for server-side token verification and Firestore. A successful login does not confirm that the Admin credential works.
+
+### 2.1 Get the Firebase project ID and Web API key
+
+1. In Firebase Console, select your project and open **Project settings → General**. Copy the **Project ID** (not the display name).
+2. Under **Your apps**, register a **Web app** if the project does not have one. Copy its **Web API key** from the app configuration. This key is used for Firebase Authentication REST requests; it is not the service-account private key.
+3. In **Authentication → Sign-in method**, enable **Email/Password**. In **Firestore Database**, create the database and deploy this repository's `firestore.rules` rules.
+
+### 2.2 Create and safely store the Admin credential
+
+1. In Firebase Console open **Project settings → Service accounts → Firebase Admin SDK** and generate a new private key. The downloaded JSON is a secret: do not paste its contents into chat, source code, screenshots, or logs.
+2. Create a private directory outside this repository, for example:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$HOME\firebase-secrets"
+   ```
+
+3. Move the downloaded JSON into that directory and rename it `firebase-service-account.json`. For example, its location might be `C:\Users\YourName\firebase-secrets\firebase-service-account.json`. Keep it out of the project folder and do not commit or upload it.
+4. Ensure the service account belongs to the same Google/Firebase project as the Project ID and Web API key. Its IAM permissions must allow Firebase Authentication user lookup/token revocation checks and Firestore reads/writes. Grant only the permissions required by this server-side app, following your organization's IAM policy.
+
+### 2.3 Set the application's environment variables
+
+Install the project dependencies and copy the sample environment file:
 
 ```powershell
 python -m pip install -r requirements.txt
+Copy-Item .env.example .env
 ```
 
-Copy `.env.example` to `.env`, then set:
+Open `.env` in a text editor and replace the placeholders with your own values. Example only (do not use these placeholder values):
 
-- `FIREBASE_PROJECT_ID`: Firebase project ID.
-- `FIREBASE_WEB_API_KEY`: Web app API key for Identity Toolkit / Secure Token calls.
-- `FIREBASE_SERVICE_ACCOUNT_PATH`: optional path to the service-account JSON file. Keep that file outside version control. Instead of a path, `FIREBASE_SERVICE_ACCOUNT_JSON` may contain the service-account JSON, supplied through a secure environment/secret manager.
+```dotenv
+FIREBASE_PROJECT_ID=your-firebase-project-id
+FIREBASE_WEB_API_KEY=your-firebase-web-api-key
+FIREBASE_SERVICE_ACCOUNT_PATH=C:/Users/YourName/firebase-secrets/firebase-service-account.json
+```
 
-Alternatively, set `GOOGLE_APPLICATION_CREDENTIALS` for Application Default Credentials and still provide the project ID and Web API key. On hosted deployments, configure equivalent values in the host's secret manager or Streamlit secrets:
+Use forward slashes in the Windows path as shown, and make sure the file exists at exactly that location. Do not add the service-account JSON contents to `.env`; configure only the path. `.env` and service-account key files are excluded by the repository ignore rules, but still keep the private JSON outside the repository.
+
+You can check that the path exists without displaying the key contents:
+
+```powershell
+Test-Path 'C:\Users\YourName\firebase-secrets\firebase-service-account.json'
+```
+
+Replace the example path with your actual path. The result must be `True`. If it is `False`, correct `FIREBASE_SERVICE_ACCOUNT_PATH` in `.env` or move the file to the configured location.
+
+As an alternative to a service-account file, use Google Application Default Credentials by clearing `FIREBASE_SERVICE_ACCOUNT_PATH` and setting `GOOGLE_APPLICATION_CREDENTIALS` to a secured credential file path (or use the platform's managed identity on a supported hosted runtime). Keep `FIREBASE_PROJECT_ID` and `FIREBASE_WEB_API_KEY` configured either way. Never commit service-account files.
+
+On hosted deployments, configure equivalent values in the host's secret manager or Streamlit secrets:
 
 ```toml
 # .streamlit/secrets.toml (do not commit)
@@ -36,7 +73,11 @@ service_account_path = "./secrets/firebase-service-account.json"
 # Or use service_account_json = '''{...}''' with a protected secret store.
 ```
 
-The project loads `.env` automatically when `python-dotenv` is installed. `.env`, Streamlit secrets and service-account key files are excluded by `.gitignore` and `.dockerignore`. The Web API key is not an Admin private key, but should still be configured and restricted appropriately. Never put private credentials in source code, screenshots, logs or reports.
+The project loads `.env` automatically when `python-dotenv` is installed. `.env`, Streamlit secrets and service-account key files are excluded by `.gitignore` and `.dockerignore`. The Web API key is not an Admin private key, but should still be configured and restricted appropriately. Never put private credentials in source code, screenshots, logs or reports. After changing `.env` or moving the JSON key, stop and restart Streamlit so the process reloads the configuration.
+
+### Troubleshooting: session could not be verified
+
+A successful email/password login only confirms the Firebase Authentication REST API configuration; it does not confirm that the server-side Admin SDK can verify the ID token. If prediction history reports that the session could not be verified, ensure the service-account JSON exists at the path configured by `FIREBASE_SERVICE_ACCOUNT_PATH`, or correct that setting. You can instead clear that setting and configure `GOOGLE_APPLICATION_CREDENTIALS` (or use Application Default Credentials on a managed runtime). Confirm that `FIREBASE_PROJECT_ID`, the Web API key, and the Admin credentials all belong to the same Firebase project. Restart Streamlit after changing configuration. If the safe error indicates missing permissions, grant the service account the necessary Firebase Authentication user-lookup/token-verification and Firestore access permissions. Do not bypass ID-token verification to work around configuration errors.
 
 ## 3. Run the app
 

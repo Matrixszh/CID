@@ -12,7 +12,9 @@ from src.firebase.authentication import (
     login_user,
     register_user,
     validate_email_password,
+    verify_id_token,
 )
+from src.firebase.firebase_config import FirebaseConfigurationError
 from src.firebase.prediction_history import get_dashboard_data, save_prediction_summary
 
 
@@ -108,6 +110,21 @@ class FirebaseIntegrationTests(unittest.TestCase):
             validate_email_password("not-an-email", "password123")
         with self.assertRaises(FirebaseAuthenticationError):
             validate_email_password("analyst@example.org", "short")
+
+    @patch("src.firebase.authentication.get_firebase_admin_app")
+    def test_token_verification_surfaces_safe_admin_configuration_error(self, get_admin_app):
+        get_admin_app.side_effect = FirebaseConfigurationError(
+            "The configured Firebase service-account file could not be found."
+        )
+        fake_admin = types.SimpleNamespace(auth=Mock())
+        with patch.dict(sys.modules, {"firebase_admin": fake_admin}):
+            with self.assertRaisesRegex(
+                FirebaseAuthenticationError,
+                "configured Firebase service-account file could not be found",
+            ) as raised:
+                verify_id_token("test-id-token")
+        self.assertNotIn("private key", str(raised.exception).lower())
+        self.assertNotIn(".json", str(raised.exception).lower())
 
     @patch("src.firebase.authentication._post_identity_toolkit")
     def test_registration_returns_authenticated_session(self, post):

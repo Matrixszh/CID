@@ -157,7 +157,24 @@ def verify_id_token(id_token: str) -> dict[str, Any]:
         return {"uid": uid, "email": decoded.get("email", "")}
     except FirebaseAuthenticationError:
         raise
+    except FirebaseConfigurationError as error:
+        raise FirebaseAuthenticationError(str(error)) from error
     except Exception as error:
-        raise FirebaseAuthenticationError(
-            "Your Firebase session could not be verified. Please sign in again."
-        ) from error
+        error_name = type(error).__name__
+        if error_name in {"ExpiredIdTokenError", "RevokedIdTokenError"}:
+            message = "Your Firebase session has expired or been revoked. Please sign in again."
+        elif error_name == "InvalidIdTokenError":
+            message = (
+                "Firebase rejected this ID token. Sign in again and check that the "
+                "Web API key and Admin credentials belong to the same Firebase project."
+            )
+        elif error_name in {"PermissionDenied", "Forbidden"}:
+            message = (
+                "Firebase Admin credentials lack permission to verify users or access "
+                "Firestore. Check the service-account IAM roles."
+            )
+        elif error_name == "CertificateFetchError":
+            message = "Firebase could not retrieve its token verification keys. Check network access."
+        else:
+            message = "Your Firebase session could not be verified. Please sign in again."
+        raise FirebaseAuthenticationError(message) from error
