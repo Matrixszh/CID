@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#4169a1"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="590.0" y="38.0" text-anchor="middle" font-size="23px" font-family="Arial, sans-serif" font-weight="bold">Machine-learning and Firebase integration</text>
+<text x="590.0" y="66.0" text-anchor="middle" font-size="14px" font-family="Arial, sans-serif" font-weight="normal">Network features stay in the Python application; Firestore stores per-user scan summaries only</text>
+<rect x="35" y="115" width="205" height="112" rx="12" fill="#edf3f8" stroke="#4169a1" stroke-width="2"/>
+<text x="137.5" y="144.0" text-anchor="middle" font-size="16px" font-family="Arial, sans-serif" font-weight="bold">User and CSV</text>
+<text x="137.5" y="173.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">Authenticated user</text>
+<text x="137.5" y="196.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">Uploads feature CSV</text>
+<rect x="300" y="115" width="235" height="112" rx="12" fill="#edf3f8" stroke="#4169a1" stroke-width="2"/>
+<text x="417.5" y="144.0" text-anchor="middle" font-size="16px" font-family="Arial, sans-serif" font-weight="bold">Existing ML pipeline</text>
+<text x="417.5" y="173.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">Validate / preprocess</text>
+<text x="417.5" y="196.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">Predict with saved model</text>
+<rect x="595" y="115" width="220" height="112" rx="12" fill="#edf3f8" stroke="#4169a1" stroke-width="2"/>
+<text x="705.0" y="144.0" text-anchor="middle" font-size="16px" font-family="Arial, sans-serif" font-weight="bold">Compact summary</text>
+<text x="705.0" y="173.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">Flow/class counts</text>
+<text x="705.0" y="196.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">Model and timestamp</text>
+<rect x="875" y="115" width="260" height="112" rx="12" fill="#edf3f8" stroke="#4169a1" stroke-width="2"/>
+<text x="1005.0" y="144.0" text-anchor="middle" font-size="16px" font-family="Arial, sans-serif" font-weight="bold">Firestore</text>
+<text x="1005.0" y="173.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">users/{verified_uid}</text>
+<text x="1005.0" y="196.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">History + aggregates</text>
+<rect x="875" y="350" width="260" height="112" rx="12" fill="#edf3f8" stroke="#4169a1" stroke-width="2"/>
+<text x="1005.0" y="379.0" text-anchor="middle" font-size="16px" font-family="Arial, sans-serif" font-weight="bold">Monitoring dashboard</text>
+<text x="1005.0" y="408.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">History from Firestore</text>
+<text x="1005.0" y="431.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">Charts and refresh</text>
+<rect x="300" y="350" width="235" height="112" rx="12" fill="#edf3f8" stroke="#4169a1" stroke-width="2"/>
+<text x="417.5" y="379.0" text-anchor="middle" font-size="16px" font-family="Arial, sans-serif" font-weight="bold">Firebase Authentication</text>
+<text x="417.5" y="408.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">Email/password</text>
+<text x="417.5" y="431.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">ID token + refresh token</text>
+<rect x="595" y="350" width="220" height="112" rx="12" fill="#edf3f8" stroke="#4169a1" stroke-width="2"/>
+<text x="705.0" y="379.0" text-anchor="middle" font-size="16px" font-family="Arial, sans-serif" font-weight="bold">Server verification</text>
+<text x="705.0" y="408.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">Admin verifies token</text>
+<text x="705.0" y="431.0" text-anchor="middle" font-size="12px" font-family="Arial, sans-serif" font-weight="normal">UID is not caller supplied</text>
+<line x1="240" y1="171" x2="300" y2="171" stroke="#4169a1" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="535" y1="171" x2="595" y2="171" stroke="#4169a1" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="815" y1="171" x2="875" y2="171" stroke="#4169a1" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1005" y1="227" x2="1005" y2="350" stroke="#4169a1" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="535" y1="406" x2="595" y2="406" stroke="#4169a1" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="815" y1="406" x2="875" y2="406" stroke="#4169a1" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="420" y1="350" x2="420" y2="227" stroke="#4169a1" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="590.0" y="510.0" text-anchor="middle" font-size="13px" font-family="Arial, sans-serif" font-weight="normal">Firestore Admin access bypasses Security Rules; application code verifies tokens and derives the UID path.</text>
+</svg>

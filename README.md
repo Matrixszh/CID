@@ -6,6 +6,7 @@ A machine learning-based system for detecting malicious network traffic, develop
 - [Paper](https://sol.sbc.org.br/index.php/wgrs/article/view/35631/35418)
 - [Detailed guide: workflow, inputs, outputs, and file roles](README_DETAILED.md)
 - [Firebase Authentication and Firestore setup](FIREBASE_SETUP.md)
+- [Final project report (FPR)](FPR.md)
 
 ## Project Overview
 
@@ -221,6 +222,16 @@ streamlit run app.py
 ```
 
 Training uses only the prepared dataset derived from `data/ml-data.zip`; run `python prepare_ml_data.py` first. Choose an algorithm and feature-engineering technique in the UI. Hyperparameter tuning and cross-validation are optional. The UI includes class-balance and feature-distribution charts, correlation and confusion-matrix heatmaps, and model feature-importance plots when supported. Switch to **Predict new flows** to classify an unlabeled CSV/ZIP using a model trained on this dataset and matching numeric feature columns. Models, reports, and prediction files are saved under `results/`.
+
+## Report benchmark
+
+The report's fixed-split benchmark can be reproduced from the project root:
+
+```bash
+python -m scripts.run_fpr_benchmark
+```
+
+It trains one fresh clone of each configured classifier on the prepared training split, evaluates the fixed test split, and writes metrics, metadata, and SVG charts to `report_assets/`. Timings are single-run measurements; this command does not overwrite the existing saved models or reports. Generate the supplementary dataset-composition, confusion-matrix, and architecture SVGs with `python -m scripts.generate_fpr_figures` after the benchmark has run.
 
 ## Contributing
 

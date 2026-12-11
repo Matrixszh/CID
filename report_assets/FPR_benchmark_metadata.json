@@ -1,0 +1,80 @@
+{
+  "created_utc": "2026-12-04T08:25:56.884848+00:00",
+  "dataset": "Prepared archive-derived fixed split (train_mosaic.csv.zip/test_mosaic.csv.zip)",
+  "train_rows": 14684,
+  "test_rows": 3672,
+  "features": 81,
+  "test_class_counts": {
+    "MALICIOUS": 1836,
+    "BENIGN": 1836
+  },
+  "split_note": "Existing stratified random row-level split; no group or temporal holdout.",
+  "transform": "None",
+  "hyperparameter_tuning": false,
+  "repetitions": 1,
+  "timing_note": "Single local run; timings are hardware/load dependent, not a robust latency benchmark.",
+  "python": "3.10.0",
+  "scikit_learn": "1.5.2",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "logical_cpu_count": 8,
+  "confusion_matrix_labels": [
+    "BENIGN",
+    "MALICIOUS"
+  ],
+  "confusion_matrices": {
+    "Naive Bayes": [
+      [
+        331,
+        1505
+      ],
+      [
+        96,
+        1740
+      ]
+    ],
+    "Decision Tree": [
+      [
+        1836,
+        0
+      ],
+      [
+        2,
+        1834
+      ]
+    ],
+    "Logistic Regression": [
+      [
+        608,
+        1228
+      ],
+      [
+        217,
+        1619
+      ]
+    ],
+    "Random Forest": [
+      [
+        1836,
+        0
+      ],
+      [
+        2,
+        1834
+      ]
+    ]
+  },
+  "classification_reports": {
+    "Naive Bayes": "              precision    recall  f1-score   support\n\n      BENIGN   0.775176  0.180283  0.292532      1836\n   MALICIOUS   0.536210  0.947712  0.684905      1836\n\n    accuracy                       0.563998      3672\n   macro avg   0.655693  0.563998  0.488718      3672\nweighted avg   0.655693  0.563998  0.488718      3672\n",
+    "Decision Tree": "              precision    recall  f1-score   support\n\n      BENIGN   0.998912  1.000000  0.999456      1836\n   MALICIOUS   1.000000  0.998911  0.999455      1836\n\n    accuracy                       0.999455      3672\n   macro avg   0.999456  0.999455  0.999455      3672\nweighted avg   0.999456  0.999455  0.999455      3672\n",
+    "Logistic Regression": "              precision    recall  f1-score   support\n\n      BENIGN   0.736970  0.331155  0.456971      1836\n   MALICIOUS   0.568669  0.881808  0.691437      1836\n\n    accuracy                       0.606481      3672\n   macro avg   0.652819  0.606481  0.574204      3672\nweighted avg   0.652819  0.606481  0.574204      3672\n",
+    "Random Forest": "              precision    recall  f1-score   support\n\n      BENIGN   0.998912  1.000000  0.999456      1836\n   MALICIOUS   1.000000  0.998911  0.999455      1836\n\n    accuracy                       0.999455      3672\n   macro avg   0.999456  0.999455  0.999455      3672\nweighted avg   0.999456  0.999455  0.999455      3672\n"
+  },
+  "fit_warnings": {
+    "Naive Bayes": [],
+    "Decision Tree": [],
+    "Logistic Regression": [
+      "ConvergenceWarning: The max_iter was reached which means the coef_ did not converge"
+    ],
+    "Random Forest": []
+  }
+}
